@@ -1,0 +1,257 @@
+{
+  "object" : {
+    "artifacts" : [
+      {
+        "kind" : {
+          "typedArtifactsArchive" : {
+            "_0" : [
+              "executable"
+            ]
+          }
+        },
+        "packageRef" : {
+          "identity" : "swiftlintplugins",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/SimplyDanny/SwiftLintPlugins",
+          "name" : "SwiftLintPlugins"
+        },
+        "path" : "/Users/philocalyst/Downloads/Aidoku/.build/artifacts/swiftlintplugins/SwiftLintBinary/SwiftLintBinary.artifactbundle",
+        "source" : {
+          "checksum" : "eb333bd76dfb5f46d21fdf3615fe39bb938956ca0b8e94c241c4b2db6e696b90",
+          "type" : "remote",
+          "url" : "https://github.com/realm/SwiftLint/releases/download/0.65.0/SwiftLintBinary.artifactbundle.zip"
+        },
+        "targetName" : "SwiftLintBinary"
+      },
+      {
+        "kind" : {
+          "xcframework" : {
+
+          }
+        },
+        "packageRef" : {
+          "identity" : "texture",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/Skittyblock/Texture.git",
+          "name" : "Texture"
+        },
+        "path" : "/Users/philocalyst/Downloads/Aidoku/.build/artifacts/texture/AsyncDisplayKit/AsyncDisplayKit.xcframework",
+        "source" : {
+          "checksum" : "fec2ec9d60a93627b3a19c845aa5d7547ec8f43f1065baf8f5abbdd11ef4681d",
+          "type" : "remote",
+          "url" : "https://github.com/Skittyblock/Texture/releases/download/3.1.1/AsyncDisplayKit.xcframework.zip"
+        },
+        "targetName" : "AsyncDisplayKit"
+      }
+    ],
+    "dependencies" : [
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "aidokurunner",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/Aidoku/AidokuRunner",
+          "name" : "AidokuRunner"
+        },
+        "state" : {
+          "checkoutState" : {
+            "branch" : "main",
+            "revision" : "45560aa5326b3c3ceda1d7432edb5292463f877a"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "AidokuRunner"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "gifu",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/kaishin/Gifu.git",
+          "name" : "Gifu"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "46434cd816f035271beb16d80f7bc91381cbd8e4",
+            "version" : "3.5.1"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "Gifu"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "networkimage",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/gonzalezreal/NetworkImage",
+          "name" : "NetworkImage"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "2849f5323265386e200484b0d0f896e73c3411b9",
+            "version" : "6.0.1"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "NetworkImage"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "nuke",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/kean/Nuke",
+          "name" : "Nuke"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "63a8fcbd6621340a2410bc3e9575ac97058615f4",
+            "version" : "13.0.6"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "Nuke"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "swift-cmark",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/swiftlang/swift-cmark",
+          "name" : "cmark-gfm"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "924936d0427cb25a61169739a7660230bffa6ea6",
+            "version" : "0.8.0"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "swift-cmark"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "swift-markdown-ui",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/gonzalezreal/swift-markdown-ui",
+          "name" : "swift-markdown-ui"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "5f613358148239d0292c0cef674a3c2314737f9e",
+            "version" : "2.4.1"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "swift-markdown-ui"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "swiftlintplugins",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/SimplyDanny/SwiftLintPlugins",
+          "name" : "SwiftLintPlugins"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "3292bab28e6e92000161348003fdef8edc4e582d",
+            "version" : "0.65.0"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "SwiftLintPlugins"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "swiftsoup",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/scinfu/SwiftSoup.git",
+          "name" : "SwiftSoup"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "ead56133a693d0184d8c2db1a6d6394410cacfd6",
+            "version" : "2.13.6"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "SwiftSoup"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "swiftui-introspect",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/siteline/swiftui-introspect",
+          "name" : "swiftui-introspect"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "d2987affc5482a94d94aa730914aa26b124648a6"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "swiftui-introspect"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "texture",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/Skittyblock/Texture.git",
+          "name" : "Texture"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "6a6475db9bf9f7e04731ab60053c3ca4934c1ac6",
+            "version" : "3.1.1"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "Texture"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "wasm3",
+          "kind" : "localSourceControl",
+          "location" : "/Users/philocalyst/Downloads/Aidoku/Packages/Wasm3",
+          "name" : "Wasm3"
+        },
+        "state" : {
+          "checkoutState" : {
+            "branch" : "main",
+            "revision" : "8c0e4ef3dec8e88a94c19959c3fe100cf50c548b"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "Wasm3"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "zipfoundation",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/weichsel/ZIPFoundation.git",
+          "name" : "ZIPFoundation"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "22787ffb59de99e5dc1fbfe80b19c97a904ad48d",
+            "version" : "0.9.20"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "ZIPFoundation"
+      }
+    ],
+    "prebuilts" : [
+
+    ]
+  },
+  "version" : 7
+}

@@ -19,3 +19,13 @@
 
 # Xcode-Build-Server
 buildServer.json
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Swift Bundler
+.build/bundler/
+
+# Xcode build artifacts
+.xcodebuild/

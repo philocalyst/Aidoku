@@ -1,0 +1,108 @@
+format_version = 2
+
+[apps.'AidokuApp']
+identifier = 'app.aidoku.Aidoku'
+product = 'AidokuApp'
+version = '0.8.4'
+category = 'public.app-category.entertainment'
+icon = 'Shared/AppIcon.icon'
+url_schemes = ['aidoku']
+
+[apps.'AidokuApp'.plist]
+BGTaskSchedulerPermittedIdentifiers = [
+    '$(PRODUCT_BUNDLE_IDENTIFIER).download',
+    '$(PRODUCT_BUNDLE_IDENTIFIER).backup',
+    '$(PRODUCT_BUNDLE_IDENTIFIER).libraryRefresh'
+]
+ICLOUD_CONTAINER_ID = 'iCloud.$(PRODUCT_BUNDLE_IDENTIFIER)'
+UIApplicationSupportsMultipleScenes = true
+UIBackgroundModes = ['remote-notification', 'processing', 'fetch']
+
+[apps.'AidokuApp'.plist.NSAppTransportSecurity]
+NSAllowsArbitraryLoads = true
+
+[apps.'AidokuApp'.plist.UIApplicationSceneManifest]
+UIApplicationSupportsMultipleScenes = false
+
+[[apps.'AidokuApp'.plist.UIApplicationSceneManifest.UISceneConfigurations.UIWindowSceneSessionRoleApplication]]
+UISceneConfigurationName = 'Default Configuration'
+UISceneDelegateClassName = '$(PRODUCT_MODULE_NAME).SceneDelegate'
+
+[[apps.'AidokuApp'.plist.CFBundleDocumentTypes]]
+CFBundleTypeName = 'Aidoku Source'
+LSHandlerRank = 'Owner'
+LSItemContentTypes = ['app.aidoku.Aidoku.aix']
+
+[[apps.'AidokuApp'.plist.CFBundleDocumentTypes]]
+CFBundleTypeName = 'Aidoku Backup'
+LSHandlerRank = 'Owner'
+LSItemContentTypes = ['app.aidoku.Aidoku.aib']
+
+[[apps.'AidokuApp'.plist.CFBundleDocumentTypes]]
+CFBundleTypeName = 'Comic Book Archive (Zip)'
+LSHandlerRank = 'Default'
+LSItemContentTypes = ['vnd.comicbook-zip']
+
+[[apps.'AidokuApp'.plist.CFBundleDocumentTypes]]
+CFBundleTypeName = 'Comic Book Archive (RAR)'
+LSHandlerRank = 'Default'
+LSItemContentTypes = ['vnd.comicbook-rar']
+
+[[apps.'AidokuApp'.plist.CFBundleDocumentTypes]]
+CFBundleTypeName = 'Electronic Publication (EPUB)'
+LSHandlerRank = 'Default'
+LSItemContentTypes = ['org.idpf.epub-container']
+
+[[apps.'AidokuApp'.plist.CFBundleURLTypes]]
+CFBundleTypeRole = 'Editor'
+CFBundleURLSchemes = ['aidoku']
+
+[[apps.'AidokuApp'.plist.UTExportedTypeDeclarations]]
+UTTypeConformsTo = ['public.zip-archive']
+UTTypeDescription = 'Aidoku Source'
+UTTypeIconFiles = []
+UTTypeIdentifier = 'app.aidoku.Aidoku.aix'
+
+[apps.'AidokuApp'.plist.UTExportedTypeDeclarations.UTTypeTagSpecification]
+'public.filename-extension' = ['aix', 'zip']
+
+[[apps.'AidokuApp'.plist.UTExportedTypeDeclarations]]
+UTTypeConformsTo = ['com.apple.property-list']
+UTTypeDescription = 'Aidoku Backup'
+UTTypeIconFiles = []
+UTTypeIdentifier = 'app.aidoku.Aidoku.aib'
+
+[apps.'AidokuApp'.plist.UTExportedTypeDeclarations.UTTypeTagSpecification]
+'public.filename-extension' = ['aib']
+
+[[apps.'AidokuApp'.plist.UTExportedTypeDeclarations]]
+UTTypeConformsTo = ['public.zip-archive']
+UTTypeDescription = 'Comic Book Zip Archive'
+UTTypeIconFiles = []
+UTTypeIdentifier = 'vnd.comicbook-zip'
+
+[apps.'AidokuApp'.plist.UTExportedTypeDeclarations.UTTypeTagSpecification]
+'public.filename-extension' = ['cbz']
+'public.mime-type' = []
+
+[[apps.'AidokuApp'.plist.UTExportedTypeDeclarations]]
+UTTypeConformsTo = ['public.archive']
+UTTypeDescription = 'Comic Book Rar Archive'
+UTTypeIconFiles = []
+UTTypeIdentifier = 'vnd.comicbook-rar'
+
+[apps.'AidokuApp'.plist.UTExportedTypeDeclarations.UTTypeTagSpecification]
+'public.filename-extension' = ['cbr']
+'public.mime-type' = []
+
+[[apps.'AidokuApp'.plist.UTImportedTypeDeclarations]]
+UTTypeIconFiles = []
+UTTypeIdentifier = 'public.url'
+
+[apps.'Aidoku (macOS)']
+identifier = 'app.aidoku.Aidoku'
+product = 'Aidoku (macOS)'
+version = '0.1.0'
+
+[apps.'Aidoku (macOS)'.plist]
+ICLOUD_CONTAINER_ID = 'iCloud.$(PRODUCT_BUNDLE_IDENTIFIER)'
