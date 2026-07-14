@@ -29,3 +29,7 @@ buildServer.json
 
 # Xcode build artifacts
 .xcodebuild/
+/.build/build.db
+/.build/.lock
+/.build/debug.yaml
+/.build/plugin-tools.yaml
