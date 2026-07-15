@@ -1,0 +1,287 @@
+name: SCUI CI
+
+# Domain + SCUI monorepo gates for iOS, macOS, Linux, Windows.
+# Android is OUT OF SCOPE — no Android / AndroidBackend jobs.
+# Does not replace legacy iOS nightly/xcodebuild.
+on:
+  push:
+    branches: [main, master, "feature/**"]
+    paths:
+      - "Package.swift"
+      - "Package.resolved"
+      - "Sources/AidokuDomain/**"
+      - "Sources/AidokuAppUI/**"
+      - "Sources/AidokuSCUIApp/**"
+      - "Sources/AidokuServices/**"
+      - "Sources/AidokuPersistence/**"
+      - "Sources/AidokuNetworking/**"
+      - "Sources/AidokuImages/**"
+      - "Sources/AidokuSources/**"
+      - "Sources/AidokuTracking/**"
+      - "Sources/AidokuDownloads/**"
+      - "Sources/AidokuBackup/**"
+      - "Sources/AidokuUpscale/**"
+      - "Sources/MarkdownCore/**"
+      - "Sources/MarkdownSCUI/**"
+      - "Sources/AidokuReaderKit/**"
+      - "Sources/AidokuReaderApple/**"
+      - "Sources/AidokuReaderDesktop/**"
+      - "Sources/AidokuPlatform/**"
+      - "Tests/**"
+      - "Scripts/merge-scui-package.swift"
+      - "Scripts/bootstrap-dev.sh"
+      - "Bundler.toml"
+      - ".github/workflows/scui-ci.yml"
+      - "Docs/PackageLayout.md"
+      - "Docs/Architecture.md"
+      - "Docs/SwarmStatus.md"
+      - "Docs/IntegrationChecklist.md"
+  pull_request:
+    paths:
+      - "Package.swift"
+      - "Package.resolved"
+      - "Sources/AidokuDomain/**"
+      - "Sources/AidokuAppUI/**"
+      - "Sources/AidokuSCUIApp/**"
+      - "Sources/AidokuServices/**"
+      - "Sources/AidokuPersistence/**"
+      - "Sources/AidokuNetworking/**"
+      - "Sources/AidokuImages/**"
+      - "Sources/AidokuSources/**"
+      - "Sources/AidokuTracking/**"
+      - "Sources/AidokuDownloads/**"
+      - "Sources/AidokuBackup/**"
+      - "Sources/AidokuUpscale/**"
+      - "Sources/MarkdownCore/**"
+      - "Sources/MarkdownSCUI/**"
+      - "Sources/AidokuReaderKit/**"
+      - "Sources/AidokuReaderApple/**"
+      - "Sources/AidokuReaderDesktop/**"
+      - "Sources/AidokuPlatform/**"
+      - "Tests/**"
+      - "Scripts/merge-scui-package.swift"
+      - "Scripts/bootstrap-dev.sh"
+      - "Bundler.toml"
+      - ".github/workflows/scui-ci.yml"
+      - "Docs/PackageLayout.md"
+      - "Docs/Architecture.md"
+      - "Docs/SwarmStatus.md"
+      - "Docs/IntegrationChecklist.md"
+  workflow_dispatch:
+
+concurrency:
+  group: scui-ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ── Pure domain (no Gtk / SCUI backend required) ────────────────────────
+  domain-macos:
+    name: Domain (macOS)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Swift version
+        run: swift --version
+
+      - name: Check Package.swift SCUI markers match Sources/
+        run: swift Scripts/merge-scui-package.swift --check
+
+      - name: Guard — no AndroidBackend product dependency
+        run: |
+          # Only flag SPM product edges; comments may mention the policy.
+          if grep -nE '\.product\([[:space:]]*name:[[:space:]]*"AndroidBackend"' Package.swift; then
+            echo "::error::AndroidBackend product dependency is forbidden (Android out of scope)"
+            exit 1
+          fi
+
+      - name: Resolve packages
+        run: swift package resolve
+
+      - name: Build AidokuDomain
+        run: swift build --target AidokuDomain
+
+      - name: Test AidokuDomain
+        run: swift test --filter AidokuDomainTests
+
+      - name: Build pure service modules
+        run: |
+          swift build --target AidokuNetworking
+          swift build --target AidokuPlatform
+          swift build --target MarkdownCore
+          swift build --target AidokuPersistence
+          swift build --target AidokuUpscale
+
+  domain-linux:
+    name: Domain (Linux)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Swift
+        uses: swift-actions/setup-swift@v2
+        with:
+          swift-version: "6.0"
+
+      - name: Swift version
+        run: swift --version
+
+      - name: Check Package.swift SCUI markers match Sources/
+        run: swift Scripts/merge-scui-package.swift --check
+
+      - name: Guard — no AndroidBackend product dependency
+        run: |
+          if grep -nE '\.product\([[:space:]]*name:[[:space:]]*"AndroidBackend"' Package.swift; then
+            echo "::error::AndroidBackend product dependency is forbidden (Android out of scope)"
+            exit 1
+          fi
+
+      - name: Resolve packages
+        run: swift package resolve
+
+      - name: Build AidokuDomain
+        run: swift build --target AidokuDomain
+
+      - name: Test AidokuDomain
+        run: swift test --filter AidokuDomainTests
+
+      - name: Build pure service modules
+        run: |
+          swift build --target AidokuNetworking
+          swift build --target AidokuPlatform
+          swift build --target MarkdownCore
+          swift build --target AidokuPersistence
+          swift build --target AidokuUpscale
+
+  # ── Windows domain gate (best-effort; Swift on Windows can be flaky) ───
+  # No Android. WinUI backend for the full SCUI app is separate / optional.
+  domain-windows:
+    name: Domain (Windows)
+    runs-on: windows-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Swift
+        uses: compnerd/gha-setup-swift@main
+        with:
+          branch: swift-6.0-release
+          tag: 6.0-RELEASE
+
+      - name: Swift version
+        shell: bash
+        run: swift --version
+
+      - name: Guard — no AndroidBackend product dependency
+        shell: bash
+        run: |
+          if grep -nE '\.product\([[:space:]]*name:[[:space:]]*"AndroidBackend"' Package.swift; then
+            echo "::error::AndroidBackend product dependency is forbidden (Android out of scope)"
+            exit 1
+          fi
+
+      - name: Resolve packages
+        shell: bash
+        run: swift package resolve
+
+      - name: Build + test AidokuDomain
+        shell: bash
+        run: |
+          swift build --target AidokuDomain
+          swift test --filter AidokuDomainTests
+
+  # ── SCUI app shell (AppKit DefaultBackend on macOS) ─────────────────────
+  scui-macos:
+    name: SCUI App (macOS)
+    runs-on: macos-15
+    needs: [domain-macos]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Swift version
+        run: swift --version
+
+      - name: Resolve packages
+        run: swift package resolve
+
+      - name: Build AidokuAppUI
+        run: swift build --target AidokuAppUI
+
+      - name: Build AidokuSCUIApp
+        run: swift build --product AidokuSCUIApp
+
+  # ── Linux + Gtk SCUI (DefaultBackend → Gtk) ─────────────────────────────
+  # Domain tests above are the hard gate. This job installs Gtk 4 so
+  # DefaultBackend/GtkBackend can resolve; SCUI product build is best-effort
+  # until the Linux toolchain matrix is fully pinned.
+  scui-linux-gtk:
+    name: SCUI / Gtk (Linux)
+    runs-on: ubuntu-24.04
+    needs: [domain-linux]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Gtk 4 and build tools
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \
+            libgtk-4-dev \
+            libglib2.0-dev \
+            pkg-config \
+            libjxl-dev \
+            libjpeg-dev \
+            libpng-dev \
+            libwebp-dev
+
+      - name: Install Swift
+        uses: swift-actions/setup-swift@v2
+        with:
+          swift-version: "6.0"
+
+      - name: Swift version
+        run: swift --version
+
+      - name: Resolve packages
+        run: swift package resolve
+
+      # Domain is the required Linux signal (Gtk stack can be flaky on runners).
+      - name: Build + test AidokuDomain
+        run: |
+          swift build --target AidokuDomain
+          swift test --filter AidokuDomainTests
+
+      - name: Build AidokuSCUIApp (Gtk DefaultBackend)
+        continue-on-error: true
+        run: |
+          swift build --product AidokuSCUIApp
+
+  # ── Windows SCUI resolve (best-effort; no Android) ──────────────────────
+  scui-windows:
+    name: SCUI resolve (Windows)
+    runs-on: windows-latest
+    needs: [domain-windows]
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Swift
+        uses: compnerd/gha-setup-swift@main
+        with:
+          branch: swift-6.0-release
+          tag: 6.0-RELEASE
+
+      - name: Resolve packages
+        shell: bash
+        run: swift package resolve
+
+      - name: Build AidokuDomain + AidokuPlatform
+        shell: bash
+        run: |
+          swift build --target AidokuDomain
+          swift build --target AidokuPlatform
+
+      # Full AidokuSCUIApp needs WinUI system deps; keep best-effort.
+      - name: Build AidokuSCUIApp (WinUI DefaultBackend)
+        shell: bash
+        continue-on-error: true
+        run: swift build --product AidokuSCUIApp

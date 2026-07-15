@@ -106,3 +106,43 @@ version = '0.1.0'
 
 [apps.'Aidoku (macOS)'.plist]
 ICLOUD_CONTAINER_ID = 'iCloud.$(PRODUCT_BUNDLE_IDENTIFIER)'
+
+# Cross-platform SwiftCrossUI shell (Phase 0+). Ships alongside legacy apps;
+# not a replacement for production AidokuApp until reader parity.
+#
+# Target platforms: iOS, macOS, Linux, Windows (SwiftCrossUI DefaultBackend).
+# Android is out of scope — do not configure Android backends or packaging here.
+# On Apple hosts, `swift bundler run -p AidokuSCUIApp` uses the AppKit/UIKit backend.
+# On Linux/Windows, build via SPM (`swift build --product AidokuSCUIApp`) with Gtk/WinUI.
+[apps.'AidokuSCUIApp']
+identifier = 'app.aidoku.Aidoku.scui'
+product = 'AidokuSCUIApp'
+version = '0.1.0'
+category = 'public.app-category.entertainment'
+url_schemes = ['aidoku']
+
+[apps.'AidokuSCUIApp'.plist]
+UIApplicationSupportsMultipleScenes = true
+ICLOUD_CONTAINER_ID = 'iCloud.$(PRODUCT_BUNDLE_IDENTIFIER)'
+
+[apps.'AidokuSCUIApp'.plist.NSAppTransportSecurity]
+NSAllowsArbitraryLoads = true
+
+[[apps.'AidokuSCUIApp'.plist.CFBundleDocumentTypes]]
+CFBundleTypeName = 'Aidoku Source'
+LSHandlerRank = 'Owner'
+LSItemContentTypes = ['app.aidoku.Aidoku.aix']
+
+[[apps.'AidokuSCUIApp'.plist.CFBundleDocumentTypes]]
+CFBundleTypeName = 'Aidoku Backup'
+LSHandlerRank = 'Owner'
+LSItemContentTypes = ['app.aidoku.Aidoku.aib']
+
+[[apps.'AidokuSCUIApp'.plist.CFBundleDocumentTypes]]
+CFBundleTypeName = 'Comic Book Archive (Zip)'
+LSHandlerRank = 'Default'
+LSItemContentTypes = ['vnd.comicbook-zip']
+
+[[apps.'AidokuSCUIApp'.plist.CFBundleURLTypes]]
+CFBundleTypeRole = 'Editor'
+CFBundleURLSchemes = ['aidoku']

@@ -1,0 +1,43 @@
+//
+//  MarkdownContentBuilder.swift
+//  MarkdownCore
+//
+//  Ported from gonzalezreal/swift-markdown-ui 2.4.1
+//
+
+import Foundation
+
+/// A result builder that you can use to compose Markdown content.
+///
+/// You don't call the methods of the result builder directly. Instead, Swift uses them to combine
+/// the elements you declare in any closure with the `@MarkdownContentBuilder` attribute.
+@resultBuilder
+public enum MarkdownContentBuilder {
+    public static func buildBlock(_ components: MarkdownContentProtocol...) -> MarkdownContent {
+        .init(components)
+    }
+
+    public static func buildExpression(_ expression: MarkdownContentProtocol) -> MarkdownContent {
+        expression._markdownContent
+    }
+
+    public static func buildExpression(_ expression: String) -> MarkdownContent {
+        .init(expression)
+    }
+
+    public static func buildArray(_ components: [MarkdownContentProtocol]) -> MarkdownContent {
+        .init(components)
+    }
+
+    public static func buildOptional(_ component: MarkdownContentProtocol?) -> MarkdownContent {
+        component?._markdownContent ?? .init()
+    }
+
+    public static func buildEither(first component: MarkdownContentProtocol) -> MarkdownContent {
+        component._markdownContent
+    }
+
+    public static func buildEither(second component: MarkdownContentProtocol) -> MarkdownContent {
+        component._markdownContent
+    }
+}

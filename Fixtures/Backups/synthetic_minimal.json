@@ -1,0 +1,121 @@
+{
+  "date" : 1700000000,
+  "name" : "synthetic-minimal",
+  "version" : "0.8.4",
+  "automatic" : false,
+  "manga" : [
+    {
+      "id" : "manga-1",
+      "sourceId" : "local",
+      "title" : "Test Series",
+      "author" : "Author",
+      "artist" : null,
+      "desc" : "A synthetic manga for round-trip tests.",
+      "tags" : ["Action", "Adventure"],
+      "cover" : "https://example.com/cover.png",
+      "url" : null,
+      "status" : 1,
+      "nsfw" : 0,
+      "viewer" : 0,
+      "neverUpdate" : false,
+      "chapterFlags" : 0,
+      "langFilter" : "en",
+      "scanlatorFilter" : [],
+      "editedKeys" : 0
+    }
+  ],
+  "library" : [
+    {
+      "lastOpened" : 1700000000,
+      "lastUpdated" : 1700000000,
+      "lastUpdatedChapters" : 1700000000,
+      "lastChapter" : null,
+      "lastRead" : 1699990000,
+      "dateAdded" : 1699000000,
+      "categories" : ["Reading"],
+      "mangaId" : "manga-1",
+      "sourceId" : "local"
+    }
+  ],
+  "history" : [
+    {
+      "dateRead" : 1699990000,
+      "sourceId" : "local",
+      "chapterId" : "ch-1",
+      "mangaId" : "manga-1",
+      "progress" : 12,
+      "total" : 20,
+      "completed" : false
+    }
+  ],
+  "chapters" : [
+    {
+      "sourceId" : "local",
+      "mangaId" : "manga-1",
+      "id" : "ch-1",
+      "title" : "Chapter 1",
+      "scanlator" : null,
+      "url" : null,
+      "lang" : "en",
+      "chapter" : 1,
+      "volume" : 1,
+      "dateUploaded" : 1698000000,
+      "thumbnail" : null,
+      "locked" : false,
+      "sourceOrder" : 0
+    }
+  ],
+  "trackItems" : [
+    {
+      "id" : "track-1",
+      "trackerId" : "anilist",
+      "mangaId" : "manga-1",
+      "sourceId" : "local",
+      "title" : "Test Series",
+      "chapterOffset" : 0
+    }
+  ],
+  "readingSessions" : [
+    {
+      "pagesRead" : 8,
+      "startDate" : 1699980000,
+      "endDate" : 1699983600,
+      "sourceId" : "local",
+      "mangaId" : "manga-1",
+      "chapterId" : "ch-1"
+    }
+  ],
+  "updates" : [
+    {
+      "date" : 1699900000,
+      "viewed" : false,
+      "sourceId" : "local",
+      "mangaId" : "manga-1",
+      "chapterId" : "ch-1"
+    }
+  ],
+  "categories" : [
+    {
+      "title" : "Reading",
+      "sort" : 0,
+      "group" : false
+    }
+  ],
+  "sources" : [
+    "local",
+    {
+      "id" : "custom.source",
+      "apiVersion" : "0.7",
+      "config" : "c29tZS1jb25maWc="
+    }
+  ],
+  "sourceLists" : [
+    "https://example.com/sources.json"
+  ],
+  "settings" : {
+    "General.incognito" : false,
+    "Reader.skipDuplicates" : true,
+    "Library.opensReaderView" : true,
+    "Downloads.compress" : false
+  }
+}

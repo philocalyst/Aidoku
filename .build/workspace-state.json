@@ -65,6 +65,23 @@
       {
         "basedOn" : null,
         "packageRef" : {
+          "identity" : "androidkit",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/moreSwift/AndroidKit",
+          "name" : "SwiftAndroid"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "d5142b5a9b90fa940be54a2a41d7fd5842f21111",
+            "version" : "0.8.1"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "AndroidKit"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
           "identity" : "gifu",
           "kind" : "remoteSourceControl",
           "location" : "https://github.com/kaishin/Gifu.git",
@@ -78,6 +95,74 @@
           "name" : "sourceControlCheckout"
         },
         "subpath" : "Gifu"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "grdb.swift",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/groue/GRDB.swift.git",
+          "name" : "GRDB"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "b83108d10f42680d78f23fe4d4d80fc88dab3212",
+            "version" : "7.11.1"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "GRDB.swift"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jpeg",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/stackotter/jpeg",
+          "name" : "jpeg"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "a27e47f49479993b2541bc5f5c95d9354ed567a0",
+            "version" : "1.0.2"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "jpeg"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "libpng",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/the-swift-collective/libpng",
+          "name" : "libpng"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "0eff23aca92a086b7892831f5cb4f58e15be9449",
+            "version" : "1.6.45"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "libpng"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "libwebp",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/the-swift-collective/libwebp",
+          "name" : "libwebp"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "5f745a17b9a5c2a4283f17c2cde4517610ab5f99",
+            "version" : "1.4.1"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "libwebp"
       },
       {
         "basedOn" : null,
@@ -116,6 +201,40 @@
       {
         "basedOn" : null,
         "packageRef" : {
+          "identity" : "swift-android-native",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/swift-android-sdk/swift-android-native.git",
+          "name" : "swift-android-native"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "6ff6e6274fccafac7fdabb4cf7c958d747f44831",
+            "version" : "2.0.1"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "swift-android-native"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "swift-argument-parser",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/apple/swift-argument-parser",
+          "name" : "swift-argument-parser"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+            "version" : "1.8.2"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "swift-argument-parser"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
           "identity" : "swift-cmark",
           "kind" : "remoteSourceControl",
           "location" : "https://github.com/swiftlang/swift-cmark",
@@ -133,6 +252,125 @@
       {
         "basedOn" : null,
         "packageRef" : {
+          "identity" : "swift-collections",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/apple/swift-collections",
+          "name" : "swift-collections"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "a0cb0954ecb21e4e31b0070e6ed5674e8556685a",
+            "version" : "1.6.0"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "swift-collections"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "swift-cross-ui",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/moreSwift/swift-cross-ui",
+          "name" : "swift-cross-ui"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "a6d206370812e3b9edba259d167e848892c5013d",
+            "version" : "0.8.0"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "swift-cross-ui"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "swift-image-formats",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/stackotter/swift-image-formats",
+          "name" : "swift-image-formats"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "d735e0ed3d4a4aed50f4042494e7c769b5b70229",
+            "version" : "0.5.0"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "swift-image-formats"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "swift-java",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/stackotter/swift-java",
+          "name" : "swift-java"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "e04c0ed6af98936ca6300e94be9a19869df418a2",
+            "version" : "0.5.1"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "swift-java"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "swift-java-jni-core",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/swiftlang/swift-java-jni-core",
+          "name" : "swift-java-jni-core"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "b440a0be98381550cf189c903782e817619ffa05",
+            "version" : "0.5.1"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "swift-java-jni-core"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "swift-log",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/apple/swift-log.git",
+          "name" : "swift-log"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "a878e7f8f46cfc0e1125e565b5c08e7d5272dc9a",
+            "version" : "1.14.0"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "swift-log"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "swift-macro-toolkit",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/stackotter/swift-macro-toolkit",
+          "name" : "swift-macro-toolkit"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "d6ed555bb83c9f21a292e9769952e8f52610a6e2",
+            "version" : "0.9.0"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "swift-macro-toolkit"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
           "identity" : "swift-markdown-ui",
           "kind" : "remoteSourceControl",
           "location" : "https://github.com/gonzalezreal/swift-markdown-ui",
@@ -146,6 +384,125 @@
           "name" : "sourceControlCheckout"
         },
         "subpath" : "swift-markdown-ui"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "swift-mutex",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/swhitty/swift-mutex",
+          "name" : "Mutex"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "1770152df756b54c28ef1787df1e957d93cc62d5",
+            "version" : "0.0.6"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "swift-mutex"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "swift-subprocess",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/swiftlang/swift-subprocess.git",
+          "name" : "swift-subprocess"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "11633673a41f509f8945f23c96c7acd4adafd679",
+            "version" : "0.5.0"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "swift-subprocess"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "swift-syntax",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/swiftlang/swift-syntax.git",
+          "name" : "swift-syntax"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "79e4b74a295b6eb74a8b585e3a39d29e70c1dbd1",
+            "version" : "603.0.2"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "swift-syntax"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "swift-system",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/apple/swift-system",
+          "name" : "swift-system"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "b5544ba79a70a0cb3563e75bf26dc198d6b40ed3",
+            "version" : "1.7.4"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "swift-system"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "swift-winui",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/moreSwift/swift-winui",
+          "name" : "swift-winui"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "df7642fbb88e23a9cc1bbd366c7d6d3780fd0251",
+            "version" : "0.2.1"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "swift-winui"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "swiftjavalang",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/stackotter/SwiftJavaLang.git",
+          "name" : "JavaLang"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "000441db9284536a2af611745b82ec7653dca5bc",
+            "version" : "0.3.0"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "SwiftJavaLang"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "swiftkotlin",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/stackotter/SwiftKotlin.git",
+          "name" : "Kotlin"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "ad30daacb7e4666e1a56bfdd48498f5ac4ff081d",
+            "version" : "0.3.0"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "SwiftKotlin"
       },
       {
         "basedOn" : null,
@@ -218,8 +575,8 @@
         "basedOn" : null,
         "packageRef" : {
           "identity" : "wasm3",
-          "kind" : "localSourceControl",
-          "location" : "/Users/philocalyst/Downloads/Aidoku/Packages/Wasm3",
+          "kind" : "remoteSourceControl",
+          "location" : "file:///Users/philocalyst/Downloads/Aidoku/Packages/Wasm3",
           "name" : "Wasm3"
         },
         "state" : {
@@ -247,6 +604,23 @@
           "name" : "sourceControlCheckout"
         },
         "subpath" : "ZIPFoundation"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "zlib",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/the-swift-collective/zlib.git",
+          "name" : "zlib"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "f1d153b90420f9fcc6ef916cd67ea96f0e68d137",
+            "version" : "1.3.2"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "zlib"
       }
     ],
     "prebuilts" : [
